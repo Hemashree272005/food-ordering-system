@@ -1,0 +1,511 @@
+!DOCTYPE html
+html lang=en
+head
+    meta charset=UTF-8
+    meta name=viewport content=width=device-width, initial-scale=1.0
+    titleTasty Bites - Food Orderingtitle
+    style
+         {
+            margin 0;
+            padding 0;
+            box-sizing border-box;
+        }
+
+        body {
+            font-family 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height 100vh;
+            padding 20px;
+        }
+
+        .container {
+            max-width 1200px;
+            margin 0 auto;
+        }
+
+        header {
+            text-align center;
+            color white;
+            margin-bottom 40px;
+            animation fadeInDown 0.8s ease;
+        }
+
+        header h1 {
+            font-size 3em;
+            margin-bottom 10px;
+            text-shadow 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size 1.2em;
+            opacity 0.9;
+        }
+
+        .menu-grid {
+            display grid;
+            grid-template-columns repeat(auto-fit, minmax(280px, 1fr));
+            gap 30px;
+            margin-bottom 40px;
+        }
+
+        .food-card {
+            background white;
+            border-radius 20px;
+            overflow hidden;
+            box-shadow 0 10px 30px rgba(0,0,0,0.3);
+            transition transform 0.3s ease, box-shadow 0.3s ease;
+            animation fadeInUp 0.8s ease;
+        }
+
+        .food-cardhover {
+            transform translateY(-10px);
+            box-shadow 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .food-image {
+            width 100%;
+            height 200px;
+            background linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display flex;
+            align-items center;
+            justify-content center;
+            font-size 80px;
+        }
+
+        .food-cardnth-child(2) .food-image {
+            background linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .food-cardnth-child(3) .food-image {
+            background linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .food-cardnth-child(4) .food-image {
+            background linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .food-cardnth-child(5) .food-image {
+            background linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        .food-cardnth-child(6) .food-image {
+            background linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .food-info {
+            padding 20px;
+        }
+
+        .food-info h3 {
+            font-size 1.5em;
+            color #333;
+            margin-bottom 10px;
+        }
+
+        .food-info p {
+            color #666;
+            margin-bottom 15px;
+            line-height 1.6;
+        }
+
+        .price-order {
+            display flex;
+            justify-content space-between;
+            align-items center;
+        }
+
+        .price {
+            font-size 1.8em;
+            color #667eea;
+            font-weight bold;
+        }
+
+        .order-btn {
+            background linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color white;
+            border none;
+            padding 12px 25px;
+            border-radius 25px;
+            cursor pointer;
+            font-size 1em;
+            font-weight bold;
+            transition all 0.3s ease;
+        }
+
+        .order-btnhover {
+            transform scale(1.05);
+            box-shadow 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .cart {
+            background white;
+            border-radius 20px;
+            padding 30px;
+            box-shadow 0 10px 30px rgba(0,0,0,0.3);
+            animation fadeInUp 1s ease;
+        }
+
+        .cart h2 {
+            color #333;
+            margin-bottom 20px;
+            font-size 2em;
+            text-align center;
+        }
+
+        .cart-items {
+            margin-bottom 20px;
+            min-height 100px;
+        }
+
+        .cart-item {
+            display flex;
+            justify-content space-between;
+            align-items center;
+            padding 15px;
+            background #f8f9fa;
+            border-radius 10px;
+            margin-bottom 10px;
+            animation slideIn 0.3s ease;
+        }
+
+        .cart-item-info {
+            flex 1;
+        }
+
+        .cart-item-name {
+            font-weight bold;
+            color #333;
+            margin-bottom 5px;
+        }
+
+        .cart-item-price {
+            color #667eea;
+            font-weight bold;
+        }
+
+        .remove-btn {
+            background #f5576c;
+            color white;
+            border none;
+            padding 8px 15px;
+            border-radius 15px;
+            cursor pointer;
+            font-size 0.9em;
+            transition all 0.3s ease;
+        }
+
+        .remove-btnhover {
+            background #d4455a;
+            transform scale(1.05);
+        }
+
+        .cart-total {
+            text-align right;
+            font-size 1.5em;
+            color #333;
+            margin-top 20px;
+            padding-top 20px;
+            border-top 2px solid #e0e0e0;
+        }
+
+        .cart-total strong {
+            color #667eea;
+        }
+
+        .checkout-btn {
+            width 100%;
+            background linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color white;
+            border none;
+            padding 15px;
+            border-radius 25px;
+            cursor pointer;
+            font-size 1.2em;
+            font-weight bold;
+            margin-top 20px;
+            transition all 0.3s ease;
+        }
+
+        .checkout-btnhover {
+            transform scale(1.02);
+            box-shadow 0 5px 15px rgba(67, 233, 123, 0.4);
+        }
+
+        .checkout-btndisabled {
+            background #ccc;
+            cursor not-allowed;
+            transform none;
+        }
+
+        .empty-cart {
+            text-align center;
+            color #999;
+            padding 40px;
+            font-size 1.1em;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity 0;
+                transform translateY(-30px);
+            }
+            to {
+                opacity 1;
+                transform translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity 0;
+                transform translateY(30px);
+            }
+            to {
+                opacity 1;
+                transform translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity 0;
+                transform translateX(-20px);
+            }
+            to {
+                opacity 1;
+                transform translateX(0);
+            }
+        }
+
+        .success-message {
+            position fixed;
+            top 50%;
+            left 50%;
+            transform translate(-50%, -50%);
+            background white;
+            padding 40px;
+            border-radius 20px;
+            box-shadow 0 20px 60px rgba(0,0,0,0.4);
+            text-align center;
+            z-index 1000;
+            display none;
+            animation fadeInUp 0.5s ease;
+        }
+
+        .success-message.show {
+            display block;
+        }
+
+        .success-message h2 {
+            color #43e97b;
+            font-size 2.5em;
+            margin-bottom 20px;
+        }
+
+        .success-message p {
+            color #666;
+            font-size 1.2em;
+        }
+
+        .overlay {
+            position fixed;
+            top 0;
+            left 0;
+            right 0;
+            bottom 0;
+            background rgba(0,0,0,0.7);
+            z-index 999;
+            display none;
+        }
+
+        .overlay.show {
+            display block;
+        }
+    style
+head
+body
+    div class=container
+        header
+            h1🍔 Tasty Bitesh1
+            pDelicious food delivered to your door!p
+        header
+
+        div class=menu-grid id=menuGrid
+            div class=food-card
+                div class=food-image🍕div
+                div class=food-info
+                    h3Margherita Pizzah3
+                    pClassic pizza with fresh mozzarella, tomatoes, and basilp
+                    div class=price-order
+                        span class=price$12.99span
+                        button class=order-btn onclick=addToCart('Margherita Pizza', 12.99)Add to Cartbutton
+                    div
+                div
+            div
+
+            div class=food-card
+                div class=food-image🍔div
+                div class=food-info
+                    h3Cheese Burgerh3
+                    pJuicy beef patty with cheddar cheese, lettuce, and special saucep
+                    div class=price-order
+                        span class=price$9.99span
+                        button class=order-btn onclick=addToCart('Cheese Burger', 9.99)Add to Cartbutton
+                    div
+                div
+            div
+
+            div class=food-card
+                div class=food-image🍜div
+                div class=food-info
+                    h3Ramen Bowlh3
+                    pAuthentic Japanese ramen with pork, egg, and vegetablesp
+                    div class=price-order
+                        span class=price$11.49span
+                        button class=order-btn onclick=addToCart('Ramen Bowl', 11.49)Add to Cartbutton
+                    div
+                div
+            div
+
+            div class=food-card
+                div class=food-image🌮div
+                div class=food-info
+                    h3Tacos Supremeh3
+                    pThree soft tacos with seasoned beef, salsa, and guacamolep
+                    div class=price-order
+                        span class=price$8.99span
+                        button class=order-btn onclick=addToCart('Tacos Supreme', 8.99)Add to Cartbutton
+                    div
+                div
+            div
+
+            div class=food-card
+                div class=food-image🍱div
+                div class=food-info
+                    h3Sushi Platterh3
+                    pAssorted fresh sushi rolls with wasabi and gingerp
+                    div class=price-order
+                        span class=price$15.99span
+                        button class=order-btn onclick=addToCart('Sushi Platter', 15.99)Add to Cartbutton
+                    div
+                div
+            div
+
+            div class=food-card
+                div class=food-image🍰div
+                div class=food-info
+                    h3Chocolate Cakeh3
+                    pRich chocolate cake with creamy frosting and ganachep
+                    div class=price-order
+                        span class=price$6.99span
+                        button class=order-btn onclick=addToCart('Chocolate Cake', 6.99)Add to Cartbutton
+                    div
+                div
+            div
+        div
+
+        div class=cart
+            h2🛒 Your Carth2
+            div class=cart-items id=cartItems
+                div class=empty-cartYour cart is empty. Add some delicious items!div
+            div
+            div class=cart-total id=cartTotal style=display none;
+                Total strong id=totalAmount$0.00strong
+            div
+            button class=checkout-btn id=checkoutBtn onclick=checkout() disabled
+                Checkout Now
+            button
+        div
+    div
+
+    div class=overlay id=overlaydiv
+    div class=success-message id=successMessage
+        h2🎉 Order Placed!h2
+        pYour delicious food is on its way!p
+        p style=margin-top 10px; font-size 0.9em;Order ID #span id=orderIdspanp
+    div
+
+    script
+        let cart = [];
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item = item.name === name);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name name,
+                    price price,
+                    quantity 1
+                });
+            }
+
+            updateCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            const cartTotalDiv = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            const totalAmountSpan = document.getElementById('totalAmount');
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = 'div class=empty-cartYour cart is empty. Add some delicious items!div';
+                cartTotalDiv.style.display = 'none';
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach((item, index) = {
+                const itemTotal = item.price  item.quantity;
+                total += itemTotal;
+                html += `
+                    div class=cart-item
+                        div class=cart-item-info
+                            div class=cart-item-name${item.name} x${item.quantity}div
+                            div class=cart-item-price$${itemTotal.toFixed(2)}div
+                        div
+                        button class=remove-btn onclick=removeFromCart(${index})Removebutton
+                    div
+                `;
+            });
+
+            cartItemsDiv.innerHTML = html;
+            totalAmountSpan.textContent = `$${total.toFixed(2)}`;
+            cartTotalDiv.style.display = 'block';
+            checkoutBtn.disabled = false;
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+
+            const orderId = Math.floor(Math.random()  1000000);
+            document.getElementById('orderId').textContent = orderId;
+            document.getElementById('overlay').classList.add('show');
+            document.getElementById('successMessage').classList.add('show');
+
+            cart = [];
+            updateCart();
+
+            setTimeout(() = {
+                document.getElementById('overlay').classList.remove('show');
+                document.getElementById('successMessage').classList.remove('show');
+            }, 3000);
+        }
+
+        document.getElementById('overlay').addEventListener('click', function() {
+            this.classList.remove('show');
+            document.getElementById('successMessage').classList.remove('show');
+        });
+    script
+body
+html
